@@ -1,0 +1,21 @@
+{
+  "id": "dsh-api-usage-bar",
+  "version": "0.1.0",
+  "main": "./lib/index.js",
+  "description": "Cache-aware API token usage bar for the DeepSeek Harness Web UI",
+  "client": {
+    "main": "./lib/client.js",
+    "inject": [
+      "@deepseek-ai/dsh-client-locale",
+      "@deepseek-ai/dsh-client-runtime",
+      "@deepseek-ai/dsh-client-ui-conversation"
+    ]
+  },
+  "engines": {
+    "dsh": ">=0.1.0-rc.6 <0.2.0"
+  },
+  "contributes": {
+    "tools": [],
+    "skills": []
+  }
+}

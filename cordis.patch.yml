@@ -1,0 +1,4 @@
+# Install the host row so DSH discovers this package's Web client bundle.
+- insert:
+    - id: dsh-api-usage-bar
+      name: dsh-api-usage-bar
