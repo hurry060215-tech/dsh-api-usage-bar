@@ -23,20 +23,37 @@ A lightweight API token usage bar for the DeepSeek Harness Web UI. It displays c
 - DeepSeek Harness `>=0.1.0-rc.6 <0.2.0`
 - Web profile
 - Node.js `^22.19.0` or `>=24`
-- pnpm (invoked by `dsh plugin`)
+- pnpm 10 (`dsh plugin` invokes it internally)
 
 ## Install
 
+Run in PowerShell or a terminal:
+
 ```sh
-dsh plugin --profile web add github:hurry060215-tech/dsh-api-usage-bar#v0.1.0
+npm install --global pnpm@10
+pnpm --version
+npx --yes @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/hurry060215-tech/dsh-api-usage-bar/releases/download/v0.1.1/dsh-api-usage-bar-0.1.1.tgz
+npx --yes @deepseek-ai/dsh@0.1.0-rc.6 web
 ```
 
-Restart `dsh web` after installation and refresh the browser. The repository commits prebuilt `lib/` output, so GitHub installation does not require permission to execute a third-party build script.
+Open <http://127.0.0.1:3080>. The bar appears below the composer after the first completed model request. The release includes prebuilt `lib/` output, so users do not need to clone or build the repository.
+
+This plugin is not published to npm. Do not use `add dsh-api-usage-bar`; the command above installs the prebuilt GitHub Release package directly.
+
+### Port 3080 is already in use
+
+If DSH is already running on port 3080, stop that process with `Ctrl+C` in its terminal and run the `web` command again so the newly installed plugin loads. If another application owns 3080, use:
+
+```sh
+npx --yes @deepseek-ai/dsh@0.1.0-rc.6 web --port 3091
+```
+
+Then open <http://127.0.0.1:3091>.
 
 Remove it with:
 
 ```sh
-dsh plugin --profile web remove dsh-api-usage-bar
+npx --yes @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web remove dsh-api-usage-bar
 ```
 
 ## Accounting
