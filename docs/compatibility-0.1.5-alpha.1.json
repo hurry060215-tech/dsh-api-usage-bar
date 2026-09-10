@@ -1,0 +1,17 @@
+{
+  "version": "0.1.5-alpha.1",
+  "node": "v24.16.0",
+  "platform": "win32",
+  "checkedAt": "2026-09-10T04:19:38.153Z",
+  "operations": {
+    "install": "passed",
+    "start": "passed",
+    "uninstall": "passed",
+    "rollback": "unknown"
+  },
+  "checks": {
+    "dumpConfig": "passed",
+    "bootManifest": "passed",
+    "removedDependency": "passed"
+  }
+}

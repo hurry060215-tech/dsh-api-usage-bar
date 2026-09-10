@@ -1,4 +1,5 @@
-import type { ClientContext } from '@deepseek-ai/dsh-client-runtime/client'
+import type { Context } from '@deepseek-ai/cordis'
+import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
 import { ApiUsageBar } from './ApiUsageBar.tsx'
@@ -19,7 +20,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
 export const inject = ['slots', 'conversation', 'locale']
 
 /** Register dictionaries, styles, and the composer-dock usage bar. */
-export function apply(ctx: ClientContext): void {
+export function apply(ctx: Context): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'api-usage-bar: dictionaries')
   ctx.effect(() => installStyles(document), 'api-usage-bar: styles')
   ctx.effect(

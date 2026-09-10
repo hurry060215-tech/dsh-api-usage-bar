@@ -20,7 +20,7 @@
 
 ## 要求
 
-- DeepSeek Harness `>=0.1.0-rc.6 <0.2.0`
+- DeepSeek Harness `>=0.1.5-alpha.1 <0.1.6-0`
 - Web profile
 - Node.js `^22.19.0` 或 `>=24`
 - pnpm 10（`dsh plugin` 内部会调用它）
@@ -32,11 +32,13 @@
 ```powershell
 npm install --global pnpm@10
 pnpm --version
-npx --yes @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/hurry060215-tech/dsh-api-usage-bar/releases/download/v0.1.1/dsh-api-usage-bar-0.1.1.tgz
-npx --yes @deepseek-ai/dsh@0.1.0-rc.6 web
+npx --yes @deepseek-ai/dsh@0.1.5-rc.1 plugin --profile web add https://github.com/hurry060215-tech/dsh-api-usage-bar/releases/download/v0.2.0/dsh-api-usage-bar-0.2.0.tgz
+npx --yes @deepseek-ai/dsh@0.1.5-rc.1 web
 ```
 
-打开 <http://127.0.0.1:3080>。完成一次模型请求后，用量条会自动出现在输入框下方。安装包包含预构建的 `lib/`，用户不需要克隆仓库或运行构建。
+打开终端打印的完整启动链接（新版 DSH 链接包含临时认证参数），或使用自动打开的浏览器。完成一次模型请求后，用量条会自动出现在输入框下方。安装包包含预构建的 `lib/`，用户不需要克隆仓库或运行构建。
+
+`0.2.0` 已验证 DSH `0.1.5-alpha.1`、`0.1.5-alpha.2`、`0.1.5-rc.1` 的一次性 Profile 安装、启动和卸载，详见[兼容性证据](docs/compatibility.md)。旧 DSH `0.1.0-rc.6` 请继续使用插件 `0.1.1`。上方截图来自旧版界面。
 
 插件尚未发布到 npm；不要使用 `add dsh-api-usage-bar`。上面的命令直接安装 GitHub Release 中的预构建包。
 
@@ -45,10 +47,10 @@ npx --yes @deepseek-ai/dsh@0.1.0-rc.6 web
 如果 3080 上已经运行着 DSH，先在原来的终端按 `Ctrl+C` 停止它，再执行上面的 `web` 命令，使新插件在重启后加载。如果 3080 被其他程序占用，可以改用：
 
 ```powershell
-npx --yes @deepseek-ai/dsh@0.1.0-rc.6 web --port 3091
+npx --yes @deepseek-ai/dsh@0.1.5-rc.1 web --port 3091
 ```
 
-然后打开 <http://127.0.0.1:3091>。检查端口占用程序：
+然后打开终端打印的 3091 完整启动链接。检查端口占用程序：
 
 ```powershell
 Get-NetTCPConnection -LocalPort 3080 -State Listen |
@@ -58,7 +60,7 @@ Get-NetTCPConnection -LocalPort 3080 -State Listen |
 卸载：
 
 ```powershell
-npx --yes @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web remove dsh-api-usage-bar
+npx --yes @deepseek-ai/dsh@0.1.5-rc.1 plugin --profile web remove dsh-api-usage-bar
 ```
 
 ## 统计口径

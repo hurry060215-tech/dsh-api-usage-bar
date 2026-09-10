@@ -1,4 +1,4 @@
-import type { UseProjection } from '@deepseek-ai/dsh-client-runtime/client'
+import type { UseProjection } from '@deepseek-ai/dsh-api-session-controller/client'
 import type { ApiUsageKey } from './locales.ts'
 import { apiUsageBreakdown, formatTokens } from './usage.ts'
 

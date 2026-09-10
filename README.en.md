@@ -20,7 +20,7 @@ A lightweight API token usage bar for the DeepSeek Harness Web UI. It displays c
 
 ## Requirements
 
-- DeepSeek Harness `>=0.1.0-rc.6 <0.2.0`
+- DeepSeek Harness `>=0.1.5-alpha.1 <0.1.6-0`
 - Web profile
 - Node.js `^22.19.0` or `>=24`
 - pnpm 10 (`dsh plugin` invokes it internally)
@@ -32,11 +32,13 @@ Run in PowerShell or a terminal:
 ```sh
 npm install --global pnpm@10
 pnpm --version
-npx --yes @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/hurry060215-tech/dsh-api-usage-bar/releases/download/v0.1.1/dsh-api-usage-bar-0.1.1.tgz
-npx --yes @deepseek-ai/dsh@0.1.0-rc.6 web
+npx --yes @deepseek-ai/dsh@0.1.5-rc.1 plugin --profile web add https://github.com/hurry060215-tech/dsh-api-usage-bar/releases/download/v0.2.0/dsh-api-usage-bar-0.2.0.tgz
+npx --yes @deepseek-ai/dsh@0.1.5-rc.1 web
 ```
 
-Open <http://127.0.0.1:3080>. The bar appears below the composer after the first completed model request. The release includes prebuilt `lib/` output, so users do not need to clone or build the repository.
+Open the complete startup URL printed in the terminal (current DSH includes a temporary authentication parameter), or use the automatically opened browser. The bar appears below the composer after the first completed model request. The release includes prebuilt `lib/` output, so users do not need to clone or build the repository.
+
+Version `0.2.0` has disposable Profile install/start/uninstall evidence for DSH `0.1.5-alpha.1`, `0.1.5-alpha.2`, and `0.1.5-rc.1`; see [compatibility evidence](docs/compatibility.md). For historical DSH `0.1.0-rc.6`, use plugin `0.1.1`. The screenshot above shows that historical UI.
 
 This plugin is not published to npm. Do not use `add dsh-api-usage-bar`; the command above installs the prebuilt GitHub Release package directly.
 
@@ -45,15 +47,15 @@ This plugin is not published to npm. Do not use `add dsh-api-usage-bar`; the com
 If DSH is already running on port 3080, stop that process with `Ctrl+C` in its terminal and run the `web` command again so the newly installed plugin loads. If another application owns 3080, use:
 
 ```sh
-npx --yes @deepseek-ai/dsh@0.1.0-rc.6 web --port 3091
+npx --yes @deepseek-ai/dsh@0.1.5-rc.1 web --port 3091
 ```
 
-Then open <http://127.0.0.1:3091>.
+Then open the complete port-3091 startup URL printed in the terminal.
 
 Remove it with:
 
 ```sh
-npx --yes @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web remove dsh-api-usage-bar
+npx --yes @deepseek-ai/dsh@0.1.5-rc.1 plugin --profile web remove dsh-api-usage-bar
 ```
 
 ## Accounting

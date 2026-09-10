@@ -1,7 +1,7 @@
 {
   "name": "dsh-api-usage-bar",
   "description": "Cache-aware API token usage bar for the DeepSeek Harness Web UI",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hurry060215-tech/dsh-api-usage-bar.git"
@@ -47,6 +47,22 @@
     "LICENSE"
   ],
   "dsh": {
+    "compatibility": {
+      "dsh": ">=0.1.5-alpha.1 <0.1.6-0",
+      "node": "^22.19.0 || >=24.0.0",
+      "profiles": ["web"],
+      "dshReleases": {
+        "0.1.0-rc.6": "incompatible",
+        "0.1.5-alpha.1": "compatible",
+        "0.1.5-alpha.2": "compatible",
+        "0.1.5-rc.1": "compatible"
+      },
+      "dshOperations": {
+        "0.1.5-alpha.1": { "install": "passed", "start": "passed", "uninstall": "passed", "rollback": "unknown" },
+        "0.1.5-alpha.2": { "install": "passed", "start": "passed", "uninstall": "passed", "rollback": "unknown" },
+        "0.1.5-rc.1": { "install": "passed", "start": "passed", "uninstall": "passed", "rollback": "unknown" }
+      }
+    },
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
@@ -54,7 +70,7 @@
       "platform": "web",
       "inject": [
         "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-renderer",
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
@@ -68,22 +84,26 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.1 <5",
-    "@deepseek-ai/dsh-client-locale": ">=0.1.0-rc.6 <0.2.0",
-    "@deepseek-ai/dsh-client-runtime": ">=0.1.0-rc.6 <0.2.0",
-    "@deepseek-ai/dsh-client-ui-conversation": ">=0.1.0-rc.6 <0.2.0",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.0-rc.6 <0.2.0",
-    "@deepseek-ai/dsh-invariants": ">=0.1.0-rc.6 <0.2.0",
-    "@deepseek-ai/dsh-token-meter": ">=0.1.0-rc.6 <0.2.0",
+    "@deepseek-ai/dsh-client-locale": ">=0.1.5-alpha.1 <0.2.0",
+    "@deepseek-ai/dsh-client-ui-renderer": ">=0.1.5-alpha.1 <0.2.0",
+    "@deepseek-ai/dsh-api-session-controller": ">=0.1.5-alpha.1 <0.2.0",
+    "@deepseek-ai/dsh-client-ui-conversation": ">=0.1.5-alpha.1 <0.2.0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.5-alpha.1 <0.2.0",
+    "@deepseek-ai/dsh-invariants": ">=0.1.5-alpha.1 <0.2.0",
+    "@deepseek-ai/dsh-token-meter": ">=0.1.5-alpha.1 <0.2.0",
     "react": "^18.2.0"
   },
   "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-api-session-controller": {
+      "optional": true
+    },
     "@deepseek-ai/cordis": {
       "optional": true
     },
     "@deepseek-ai/dsh-client-locale": {
       "optional": true
     },
-    "@deepseek-ai/dsh-client-runtime": {
+    "@deepseek-ai/dsh-client-ui-renderer": {
       "optional": true
     },
     "@deepseek-ai/dsh-client-ui-conversation": {
@@ -103,13 +123,14 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.0.1",
-    "@deepseek-ai/dsh-client-locale": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-client-runtime": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-client-ui-slots": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-invariants": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-token-meter": "0.1.0-rc.6",
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-client-locale": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-api-session-controller": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-invariants": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-token-meter": "0.1.5-rc.1",
     "@testing-library/react": "^16.1.0",
     "@testing-library/dom": "^10.4.0",
     "@types/node": "^24.0.0",
@@ -123,6 +144,7 @@
     "vitest": "^4.1.8"
   },
   "engines": {
+    "dsh": ">=0.1.5-alpha.1 <0.1.6-0",
     "node": "^22.19.0 || >=24.0.0"
   },
   "packageManager": "pnpm@10.28.2"

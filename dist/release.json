@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "artifactType": "dsh-bundle",
+  "repository": "https://github.com/hurry060215-tech/dsh-api-usage-bar",
+  "tag": "v0.2.0",
+  "license": "MIT",
+  "artifact": {
+    "file": "dsh-api-usage-bar-0.2.0.tgz",
+    "bytes": 67990,
+    "regularFileCount": 29,
+    "sha256": "c26eace6dd59f3213d30d8fdb5c79d0ab0281f39ebf25c1b11bc351236566775",
+    "url": "https://github.com/hurry060215-tech/dsh-api-usage-bar/releases/download/v0.2.0/dsh-api-usage-bar-0.2.0.tgz"
+  }
+}

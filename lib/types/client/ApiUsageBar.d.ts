@@ -1,4 +1,4 @@
-import type { UseProjection } from '@deepseek-ai/dsh-client-runtime/client';
+import type { UseProjection } from '@deepseek-ai/dsh-api-session-controller/client';
 import type { ApiUsageKey } from './locales.ts';
 type Translate = (key: ApiUsageKey, params?: Readonly<Record<string, string | number>>) => string;
 /** Props supplied by the conversation composer-dock slot. */
